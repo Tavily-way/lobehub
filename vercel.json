@@ -1,4 +1,4 @@
 {
-  "buildCommand": "bun run build",
+  "buildCommand": "npx tsx scripts/prebuild.mts && npx next build",
   "installCommand": "npx bun@1.2.23 install"
 }
