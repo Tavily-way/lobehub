@@ -124,6 +124,7 @@
     ]
   },
   "overrides": {
+    "@auth/core": "0.40.0",
     "mdast-util-gfm-autolink-literal": "2.0.0"
   },
   "dependencies": {
