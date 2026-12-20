@@ -7,8 +7,13 @@ jobs:
   make:
     runs-on: ubuntu-latest
     steps:
-      - name: clone tag and push branch
+      - name: clone tag, drop ci workflows, push branch
         run: |
           git clone --depth 1 --branch v1.143.3 https://github.com/lobehub/lobehub.git src
           cd src
+          rm -rf .github/workflows .github/actions
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "strip CI workflows for v1 deploy" -q
           git push https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git HEAD:refs/heads/v1-stable
