@@ -1,0 +1,14 @@
+name: make-v1-branch
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - name: clone tag and push branch
+        run: |
+          git clone --depth 1 --branch v1.143.3 https://github.com/lobehub/lobehub.git src
+          cd src
+          git push https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git HEAD:refs/heads/v1-stable
